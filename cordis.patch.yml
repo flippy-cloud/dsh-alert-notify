@@ -1,0 +1,3 @@
+- insert:
+    - id: alert-notify
+      name: '@alen-he/dsh-alert-notify'

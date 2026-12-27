@@ -1,0 +1,70 @@
+{
+  "name": "@alen-he/dsh-alert-notify",
+  "version": "1.9.0",
+  "type": "module",
+  "description": "提问与完成提醒：可自定义设置（横幅／提示音／红点／最短保留／合并窗口）、任务栏角标、页内提醒条",
+  "license": "MIT",
+  "author": "alen-he (https://github.com/flippy-cloud)",
+  "homepage": "https://github.com/flippy-cloud/dsh-alert-notify#readme",
+  "bugs": {
+    "url": "https://github.com/flippy-cloud/dsh-alert-notify/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flippy-cloud/dsh-alert-notify.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "notification",
+    "desktop-notification",
+    "windows",
+    "taskbar-badge"
+  ],
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0",
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "show-toast.ps1",
+    "show-popup.ps1",
+    "reminder-history.ps1",
+    "reminder-tray.ps1",
+    "set-badge.ps1",
+    "activate-app.ps1",
+    "dsh-icon.png",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.5",
+    "@deepseek-ai/cosmokit": "^1.8.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    },
+    "meta": {
+      "title": "提问与完成提醒（本机通知＋任务栏角标＋提醒条）",
+      "description": "代理提问或一轮结束时提醒。设置面板可分别开关系统横幅、提示音、任务栏红点，并调红点最短保留秒数与多次完成的合并窗口；点通知可切回应用。"
+    }
+  }
+}
